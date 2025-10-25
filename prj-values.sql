@@ -1,0 +1,54 @@
+PRAGMA foreign_keys = ON;
+
+-- Users
+INSERT INTO users(uid, pwd, role) VALUES
+  (1, 'password1', 'customer'),
+  (2, 'password2', 'customer'),
+  (3, 'password3', 'sales');
+
+-- Customers (cid references users.uid)
+INSERT INTO customers(cid, name, email) VALUES
+  (1, 'Erik','erik@example.com'),
+  (2, 'Emily', 'emily@example.com');
+
+-- Products
+INSERT INTO products(pid, name, category, price, stock_count, descr) VALUES
+  (101, 'Laptop', 'Electronics', 1200.00, 10, 'High performance laptop'),
+  (102, 'Headphones', 'Electronics', 150.00, 50, 'Noise-cancelling headphones'),
+  (103, 'Coffee Maker', 'Home Appliances', 80.00, 20, '12-cup programmable coffee maker')
+  (104, 'Toothpaste', 'Hygiene', 5.00, 6, 'Whitening toothpaste'),
+  (105, 'Deoderant', 'Hygiene', 3.50, 31, 'Deoderant that masks that smell with tiger power'),
+  (106, 'Toilet Paper', 'Hygiene', 20.99, 100, '12 pack of toilet paper');
+
+-- Sessions
+INSERT INTO sessions(cid, sessionNo, start_time, end_time) VALUES
+  (1, 1, '2025-09-01 09:00:00', '2025-09-01 10:15:00'),
+  (2, 1, '2025-09-05 14:00:00', '2025-09-05 15:30:00');
+
+-- Viewed products
+INSERT INTO viewedProduct(cid, sessionNo, ts, pid) VALUES
+  (1, 1, '2025-09-01 09:10:00', 101),
+  (1, 1, '2025-09-01 09:20:00', 102),
+  (2, 1, '2025-09-05 14:10:00', 103);
+
+-- Searches
+INSERT INTO search(cid, sessionNo, ts, query) VALUES
+  (1, 1, '2025-09-01 09:30:00', 'best noise cancelling headphones'),
+  (2, 1, '2025-09-05 14:25:00', 'coffee maker under 100');
+
+-- Cart (qty present in your schema)
+INSERT INTO cart(cid, sessionNo, pid, qty) VALUES
+  (1, 1, 102, 2),   -- Erik adds 2x Headphones
+  (2, 1, 103, 1);   -- Emily adds 1x Coffee Maker
+
+-- Orders (FK (cid,sessionNo) -> sessions)
+INSERT INTO orders(ono, cid, sessionNo, odate, shipping_address) VALUES
+  (9001, 1, 1, '2025-09-01', '123 Main St, Edmonton'),
+  (9002, 2, 1, '2025-09-05', '456 Pine Ave, Calgary');
+
+-- Orderlines
+-- discount is a *rate*: 0.10 means 10% off that line.
+INSERT INTO orderlines(ono, lineNo, pid, qty, uprice, discount) VALUES
+  (9001, 1, 101, 1, 1200.00, 0.00),  -- Erik: Laptop, no discount
+  (9001, 2, 102, 2,  150.00, 0.10),  -- Erik: 2 Headphones, 10% off each
+  (9002, 1, 103, 1,   80.00, 0.00);  -- Emily: Coffee Maker, no discount
