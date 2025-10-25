@@ -127,7 +127,8 @@ Customer greeting page
 4. Logout
 5. Quit
 
-IMPORTANT: Session is created and record when the user logsout or quits
+IMPORTANT: Session is when customerScreen stats.
+When user quits or  logsout, the sessionEndTime is updated from null to current time
 """
 def customerScreen(uid):
     #Create a new session number for the user
@@ -248,4 +249,5 @@ if __name__ == "__main__":
     cursor = connection.cursor()
     while startup():
         pass
+
     connection.close()
