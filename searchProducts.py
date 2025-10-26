@@ -49,6 +49,7 @@ def browseProducts(uid, sessionNum, rows, cursor, connection):
         
         for i, (pid, name, category, price, stock, descr) in enumerate(rows[start:end], start = 1):
             print(f"{i}) {name}")
+            
         print("n) Next   p) Prev   r) Return\n#) Enter 1-5 to view the product")
         choice = input().strip().lower()
         
@@ -86,7 +87,7 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
     connection.commit()
 
     while True:
-        # Refresh stock from DB (don’t rely on the stale 'stock' arg)
+        # Refresh stock from DB (don't rely on the stale 'stock' arg)
         #   SELECT stock AS stock_count FROM products WHERE pid = ?
         cursor.execute("SELECT stock_count FROM products WHERE pid = ?", (pid,))
         row = cursor.fetchone()
