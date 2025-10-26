@@ -242,16 +242,21 @@ def sales_screen(uid: int) -> None:
 def view_update_products_screen() -> None:
     pass
 
+# note this is currently working off of UTC
 def weekly_sales_report() -> None:
     cursor.execute("""
-                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), SUM(ol.uprice), date('now', '-6 days'), date()
+                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), COALESCE(SUM(ol.uprice), 0), date('now', '-6 days'), date()
                    FROM orders o JOIN orderlines ol USING(ono)
                    WHERE odate > date('now', '-6 days')
                    AND odate < date('now', '+1 day');
                    """)
     result = cursor.fetchone()
     (orders, products, customers, sales, week_ago, today) = (result[0], result[1], result[2], result[3], result[4], result[5])
-    avg_spent = sales / customers
+    if customers == 0:
+        avg_spent = 0
+    else:
+        avg_spent = sales / customers
+
     print(f"Weekly sales report: {week_ago} - {today}")
     print(f"Orders: {orders}")
     print(f"Distinct Products Sold: {products}")
