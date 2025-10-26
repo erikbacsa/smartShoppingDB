@@ -127,8 +127,8 @@ Customer greeting page
 4. Logout
 5. Quit
 
-IMPORTANT: Session is when customerScreen stats.
-When user quits or  logsout, the sessionEndTime is updated from null to current time
+IMPORTANT: Session is when customerScreen starts
+When user quits or logs out, the sessionEndTime is updated from null to current time
 """
 def customerScreen(uid):
     #Create a new session number for the user
@@ -210,7 +210,6 @@ Salesperson functionality
 4. Logout
 5. Quit
 
-IMPORTANT: Session is created and record when the user logsout or quits
 """       
 def sales_screen(uid: int) -> None:
     while True:
@@ -240,15 +239,101 @@ def sales_screen(uid: int) -> None:
             print("Invalid option. Please try again.\n")
 
 def view_update_products_screen() -> None:
-    pass
+    #Get list of all productIDs
+    cursor.execute('''
+            SELECT pid
+            FROM products
+            ''')
+    products = [str(row[0]) for row in cursor.fetchall()]
+    while True:
+        print("\n" + "="*60)
+        print(f"List of products: {products}")
+        choice = input("Input productID (or q to quit): ").strip()
+        if choice.lower() in ("q", "quit"):
+            return
+        elif choice not in products:
+            print("Invalid choice")
+            continue
+        else:
+            cursor.execute('''Select *
+                           FROM products
+                           WHERE pid = ?''', (choice,))
+            product = cursor.fetchone()
+            modifyProduct(product)
+            return
+        
+#Main loop to modify a product
+def modifyProduct(product):
+    while True:
+        # Re-read the latest product row each loop
+        cursor.execute("SELECT * FROM products WHERE pid = ?", (product[0],))
+        product = cursor.fetchone()
+        if not product:
+            print("Product was deleted. Returning.")
+            return
+
+        # product tuple: (pid, name, category, price, stock_count, descr)
+        print("\n" + "="*60)
+        print(f"ProductID: {product[0]}")
+        print(f"Product:   {product[1]}")
+        print(f"Category:  {product[2]}")
+        print(f"Price:     {product[3]}")
+        print(f"Stock:     {product[4]}")
+        print(f"Desc:      {product[5]}")
+        print("1. Update price    2. Update stock count    (r to return)")
+
+        choice = input("Input: ").strip().lower()
+        if choice in ("r", "return"):
+            return
+
+        elif choice == '1':
+            raw = input(f"Current price: {product[3]}\nInput new price: ").strip()
+            try:
+                price = float(raw)
+                if price <= 0:
+                    raise ValueError
+            except ValueError:
+                print("Invalid price (must be a positive number).")
+                continue
+
+            cursor.execute("""
+                UPDATE products
+                SET price = ?
+                WHERE pid = ?
+            """, (price, product[0]))
+            connection.commit()
+            print("Price updated.")
+
+        elif choice == '2':
+            raw = input(f"Current stock count: {product[4]}\nInput new count: ").strip()
+            try:
+                stock_count = int(raw)
+                if stock_count < 0:
+                    raise ValueError
+            except ValueError:
+                print("Invalid stock count (must be a non-negative integer).")
+                continue
+
+            cursor.execute("""
+                UPDATE products
+                SET stock_count = ?
+                WHERE pid = ?
+            """, (stock_count, product[0]))
+            connection.commit()
+            print("Stock count updated.")
+
+        else:
+            print("Invalid choice")
 
 # note this is currently working off of UTC
 def weekly_sales_report() -> None:
+    # Previous 7 days for report
+    # Include discount for price
     cursor.execute("""
-                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), COALESCE(SUM(ol.uprice), 0), date('now', '-6 days'), date()
+                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), COALESCE(SUM(ol.qty * ol.uprice * (1.0 - ol.discount)), 0), date('now', '-7 days'), date('now', '-1 day')
                    FROM orders o JOIN orderlines ol USING(ono)
-                   WHERE odate > date('now', '-6 days')
-                   AND odate < date('now', '+1 day');
+                   WHERE odate >= date('now', '-7 days')
+                   AND odate < date('now');
                    """)
     result = cursor.fetchone()
     (orders, products, customers, sales, week_ago, today) = (result[0], result[1], result[2], result[3], result[4], result[5])
@@ -257,12 +342,14 @@ def weekly_sales_report() -> None:
     else:
         avg_spent = sales / customers
 
+    print("\n" + "="*60)
     print(f"Weekly sales report: {week_ago} - {today}")
     print(f"Orders: {orders}")
     print(f"Distinct Products Sold: {products}")
     print(f"Customers with Purchase(s): {customers}")
     print(f"Average Spent per Customer: ${avg_spent:.2f}")
-    print(f"Total Sales: ${sales:.2f}")
+    print(f"Total Sales: ${sales:.2f}", end='')
+    print("\n" + "="*60)
 
 def top_selling_products() -> None:
     pass
