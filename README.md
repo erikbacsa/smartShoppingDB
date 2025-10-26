@@ -5,7 +5,7 @@
 ## Group Members (2–3)
 - **ebacsa**, Erik Bacsa  
 - **epkinch**, Ethan Kinch  
-- **ccid3**, name2
+- **eakimak**, Emily Kimak
 
 ---
 
@@ -43,7 +43,7 @@
    |---|---|---:|---|
    | ebacsa |  |  |  |
    | epkinch |  |  |  |
-   | ccid3 |  |  |  |
+   | eakimak |  |  |  |
 
 ---
 
