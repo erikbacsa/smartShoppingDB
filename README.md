@@ -11,6 +11,9 @@
 
 ## To-Do
 
+### Misc
+   Remove hard coded database
+
 ### Customer Functionality
 
 2. **Cart management and checkout**
