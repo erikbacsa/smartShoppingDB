@@ -5,7 +5,6 @@ import hashlib
 from searchProducts import *
 
 # IMPORTANT afterwards datebase is opened by args not hardcoded
-
 def startup():
     print("Welcome! Please choose an option:\n1. Log in\n2. Sign up\n3. Quit")
     option = input()
@@ -82,7 +81,7 @@ def login():
     if role == "customer":
         customerScreen(userid)
     elif role == "sales":
-        print("this is where I'd put the sales menu, if I had one.")
+        sales_screen(userid)
     
 def signup():
     global connection, cursor
@@ -163,7 +162,7 @@ def customerScreen(uid):
             sys.exit(0)
         else:
             print("Invalid option. Please try again.\n")
-            
+
 def getSessions(uid):
     #get how many session the customer has had
     cursor.execute('''
@@ -201,11 +200,77 @@ def manage_cart_and_checkout(uid):
 def view_past_orders(uid):
     pass
 
+#region Sales
+
+"""
+Salesperson functionality
+1. View and update products
+2. Get weekly sales report
+3. See top-selling products
+4. Logout
+5. Quit
+
+IMPORTANT: Session is created and record when the user logsout or quits
+"""       
+def sales_screen(uid: int) -> None:
+    while True:
+        print(
+            "Welcome, choose an option:\n"
+            "1. View and update products\n"
+            "2. Get weekly sales report\n"
+            "3. See top-selling products\n"
+            "4. Logout\n"
+            "5. Quit"
+        )
+
+        option = input().strip()
+        if option == '1':
+            view_update_products_screen()
+        elif option == '2':
+            weekly_sales_report()
+        elif option == '3':
+            top_selling_products()
+        elif option == '4':
+            print("Logging out...")
+            return
+        elif option == '5':
+            print("Goodbye!")
+            sys.exit(0)
+        else:
+            print("Invalid option. Please try again.\n")
+
+def view_update_products_screen() -> None:
+    pass
+
+def weekly_sales_report() -> None:
+    cursor.execute("""
+                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), SUM(ol.uprice), date('now', '-6 days'), date()
+                   FROM orders o JOIN orderlines ol USING(ono)
+                   WHERE odate > date('now', '-6 days')
+                   AND odate < date('now', '+1 day');
+                   """)
+    result = cursor.fetchone()
+    (orders, products, customers, sales, week_ago, today) = (result[0], result[1], result[2], result[3], result[4], result[5])
+    avg_spent = sales / customers
+    print(f"Weekly sales report: {week_ago} - {today}")
+    print(f"Orders: {orders}")
+    print(f"Distinct Products Sold: {products}")
+    print(f"Customers with Purchase(s): {customers}")
+    print(f"Average Spent per Customer: ${avg_spent:.2f}")
+    print(f"Total Sales: ${sales:.2f}")
+
+def top_selling_products() -> None:
+    pass
+
+#endregion
+
+
 
 if __name__ == "__main__":
     global connection, cursor
     connection = sqlite3.connect("miniproj1.db")
     cursor = connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON;")
     while startup():
         pass
 
