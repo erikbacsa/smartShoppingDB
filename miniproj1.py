@@ -2,6 +2,7 @@ import sqlite3
 import sys
 import getpass
 import hashlib
+from searchProducts import *
 
 # IMPORTANT afterwards datebase is opened by args not hardcoded
 
@@ -147,7 +148,7 @@ def customerScreen(uid):
         option = input().strip()
 
         if option == '1':
-            search_products(uid, sessionNum)
+            searchProducts(uid, sessionNum, cursor, connection)
         elif option == '2':
             manage_cart_and_checkout(uid) 
         elif option == '3':
@@ -174,8 +175,8 @@ def getSessions(uid):
     count = cursor.fetchone()[0] + 1
     return count
             
+# Create new session
 def createSession(uid, sessionNum):
-    #Create a new sessions
     cursor.execute('''
                    INSERT INTO sessions(cid, sessionNo, start_time, end_time) VALUES
                    (?, ?, datetime('now'), NULL)
@@ -183,6 +184,7 @@ def createSession(uid, sessionNum):
     connection.commit()
     return
 
+# Update the session end time
 def sessionEndTime(uid, sessionNum):
     cursor.execute('''
                    UPDATE sessions
@@ -192,49 +194,6 @@ def sessionEndTime(uid, sessionNum):
     connection.commit()
     return
             
-"""
-Product search is case-insensitive
-Search matches using keyword either from product name or description
-Each search is recorded in the search table
-results are displayed five products per page
-NEXT and PREV navigate between pages
-When user selects a product, detailed information given
-"""
-def search_products(uid, sessionNum):
-    while True:
-        print("Search for products\n Enter a keyword (quit to return)")
-        keyword = input().strip().lower()
-        if keyword == 'quit':
-            return #back to menu
-        
-        #enter in search table the cid, sessionNumber, timestamp, and keyword
-        cursor.execute('''INSERT INTO search(cid, sessionNo, ts, query) VALUES
-                       (?, ?, date('now'), ?)''', (uid, sessionNum, keyword))
-        connection.commit()
-        
-        #search for products
-        like = f"%{keyword}%"
-        cursor.execute('''SELECT * 
-                       FROM products
-                       WHERE name LIKE ?
-                       OR descr LIKE ?
-                       ''', (like, like))
-        rows = cursor.fetchall()
-        
-        if not rows:
-            print("No products matched. Try another keyword.\n")
-            continue
-        
-        browseProducts(uid, sessionNum, rows)
-        
-
-def browseProducts(uid, sessionNum, rows):
-    
-    while True:
-        print("1. Next\n 2. Prev\n3.Return")
-        option = input.strip()
-        if option == '3':
-            return
 
 def manage_cart_and_checkout(uid):
     pass

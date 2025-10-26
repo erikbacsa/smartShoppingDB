@@ -15,10 +15,17 @@ INSERT INTO customers(cid, name, email) VALUES
 INSERT INTO products(pid, name, category, price, stock_count, descr) VALUES
   (101, 'Laptop', 'Electronics', 1200.00, 10, 'High performance laptop'),
   (102, 'Headphones', 'Electronics', 150.00, 50, 'Noise-cancelling headphones'),
-  (103, 'Coffee Maker', 'Home Appliances', 80.00, 20, '12-cup programmable coffee maker')
+  (103, 'Coffee Maker', 'Home Appliances', 80.00, 20, '12-cup programmable coffee maker'),
   (104, 'Toothpaste', 'Hygiene', 5.00, 6, 'Whitening toothpaste'),
   (105, 'Deoderant', 'Hygiene', 3.50, 31, 'Deoderant that masks that smell with tiger power'),
-  (106, 'Toilet Paper', 'Hygiene', 20.99, 100, '12 pack of toilet paper');
+  (106, 'Toilet Paper', 'Hygiene', 20.99, 100, '12 pack of toilet paper'),
+  (107, 'Laptop2', 'Electronics', 1200.00, 10, 'High performance laptop2'),
+  (108, 'Laptop3', 'Electronics', 1200.00, 10, 'High performance laptop3'),
+  (109, 'Laptop4', 'Electronics', 1200.00, 10, 'High performance laptop4'),
+  (110, 'Laptop5', 'Electronics', 1200.00, 10, 'SLOW performance laptop5'),
+  (111, 'Laptop6', 'Electronics', 1200.00, 10, 'SLOW performance laptop'),
+  (112, 'Laptop7', 'Electronics', 1200.00, 10, 'SLOW performance laptop');
+
 
 -- Sessions
 INSERT INTO sessions(cid, sessionNo, start_time, end_time) VALUES
