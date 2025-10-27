@@ -2,7 +2,7 @@
 
 # CMPUT 291 Project 1 – Fall 2025
 
-## Group Members (2–3)
+## Group Members
 - **ebacsa**, Erik Bacsa  
 - **epkinch**, Ethan Kinch  
 - **eakimak**, Emily Kimak
