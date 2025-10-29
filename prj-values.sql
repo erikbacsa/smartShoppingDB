@@ -85,3 +85,26 @@ INSERT INTO orderlines(ono, lineNo, pid, qty, uprice) VALUES
   (9006, 1, 101, 2, 20.00),
   (9007, 1, 101, 2, 20.00),
   (9008, 1, 101, 2, 20.00);
+  (9003, 1, 1, '2025-10-19', '123 Main St, Edmonton'),
+  (9004, 2, 1, '2025-10-21', '456 Pine Ave, Calgary'),
+  (9005, 1, 1, '2025-10-22', '123 Main St, Edmonton'),
+  (9006, 2, 1, '2025-10-24', '456 Pine Ave, Calgary');
+
+-- Orderlines
+-- discount is a *rate*: 0.10 means 10% off that line.
+INSERT INTO orderlines(ono, lineNo, pid, qty, uprice, discount) VALUES
+  -- 9003 (Erik) 2025-10-19
+  (9003, 1, 102, 1, 150.00, 0.00),   -- Headphones
+  (9003, 2, 104, 2,   5.00,  0.10),  -- Toothpaste, 10% off each
+
+  -- 9004 (Emily) 2025-10-21
+  (9004, 1, 103, 1,  80.00, 0.00),   -- Coffee Maker
+  (9004, 2, 106, 1,  20.99, 0.00),   -- Toilet Paper
+
+  -- 9005 (Erik) 2025-10-22
+  (9005, 1, 101, 1, 1200.00, 0.05),  -- Laptop, 5% off
+  (9005, 2, 112, 1, 1200.00, 0.15),  -- Laptop7, 15% off
+
+  -- 9006 (Emily) 2025-10-24
+  (9006, 1, 105, 3,   3.50,  0.00),  -- Deodorant x3
+  (9006, 2, 102, 2, 150.00, 0.10);   -- Headphones x2, 10% off

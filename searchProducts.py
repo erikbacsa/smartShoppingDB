@@ -8,9 +8,9 @@ When user selects a product, detailed information given
 """
 def searchProducts(uid, sessionNum, cursor, connection):
     while True:
-        print("Search for products\nEnter a keyword (quit to return)")
+        print("Search for products\nEnter a keyword (\'return\' to go back)")
         keyword = input().strip().lower()
-        if keyword == 'quit':
+        if keyword == 'return':
             return #back to menu
         
         #enter in search table the cid, sessionNumber, timestamp, and keyword
@@ -22,8 +22,8 @@ def searchProducts(uid, sessionNum, cursor, connection):
         like = f"%{keyword}%"
         cursor.execute('''SELECT * 
                        FROM products
-                       WHERE name LIKE ? COLLATE NOCASE
-                       OR descr LIKE ? COLLATE NOCASE
+                       WHERE lower(name) LIKE ? 
+                       OR lower(descr) LIKE ? 
                        ''', (like, like))
         rows = cursor.fetchall()
         
@@ -49,6 +49,7 @@ def browseProducts(uid, sessionNum, rows, cursor, connection):
         
         for i, (pid, name, category, price, stock, descr) in enumerate(rows[start:end], start = 1):
             print(f"{i}) {name}")
+            
         print("n) Next   p) Prev   r) Return\n#) Enter 1-5 to view the product")
         choice = input().strip().lower()
         
@@ -86,7 +87,7 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
     connection.commit()
 
     while True:
-        # Refresh stock from DB (don’t rely on the stale 'stock' arg)
+        # Refresh stock from DB (don't rely on the stale 'stock' arg)
         #   SELECT stock AS stock_count FROM products WHERE pid = ?
         cursor.execute("SELECT stock_count FROM products WHERE pid = ?", (pid,))
         row = cursor.fetchone()
@@ -111,13 +112,13 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
         print(f"In your cart: {current_qty}")
         print(f"Description: {descr}")
         print("="*60)
-        choice = input("1) Add to cart (qty += 1)   q) Back\nChoice: ").strip().lower()
+        choice = input("1) Add to cart (qty += 1)   r) Return\nChoice: ").strip().lower()
 
         if choice != '1':
             return
 
         if current_qty >= stock_count:
-            print("Cannot add more — you've reached available stock.")
+            print("Cannot add more you've reached available stock.")
             continue
 
         if r is None:
@@ -142,4 +143,4 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
             (uid, sessionNum, pid)
         )
         new_qty = cursor.fetchone()[0]
-        print(f"Added 1. In your cart: {new_qty} | Remaining stock: {max(stock_count - new_qty, 0)}") 
+        print(f"\nAdded 1 product.\nIn your cart: {new_qty} | Remaining stock: {max(stock_count - new_qty, 0)}") 
