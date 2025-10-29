@@ -117,7 +117,8 @@ def signup():
     # print("This is where I'd put the customer menu, if I had one.")
     customerScreen(uid)
     
-    
+#region Customer
+
 """
 Customer functionality
 Customer greeting page
@@ -193,12 +194,78 @@ def sessionEndTime(uid, sessionNum):
     connection.commit()
     return
             
-
 def manage_cart_and_checkout(uid):
     pass
 
 def view_past_orders(uid):
-    pass
+    cursor.execute('''
+                   SELECT ono, odate, shipping_address, SUM(uprice * qty)
+                   FROM orders JOIN orderlines USING(ono)
+                   WHERE cid LIKE ?
+                   GROUP BY ono, odate, shipping_address
+                   ORDER BY odate DESC;
+                   ''', (uid,))
+    rows = cursor.fetchall()
+    
+    if not rows:
+        print("No past orders.")
+        return
+
+    browse_orders(rows)
+
+def browse_orders(rows):
+    page = 0
+    page_size = 5
+    n = len(rows)
+    
+    while True:
+        start = page * page_size
+        end = min(start + page_size, n)
+        print(f"\nResults {start+1}-{end} of {n} (page {page+1}/{(n-1)//page_size+1})")
+        
+        for i, (ono, odate, shipping_address, total_price) in enumerate(rows[start:end], start = 1):
+            print(f"{i}) {ono}: {odate} | {shipping_address} | {total_price}")
+        print("n) Next   p) Prev   r) Return\n#) Enter 1-5 to view the product")
+        choice = input().strip().lower()
+        
+        if choice == 'r':
+            return
+        elif choice == 'n':
+            if end >= n:
+                print("Already at last page")
+            else:
+                page += 1
+        elif choice == 'p':
+            if page == 0:
+                print("Already at first page")
+            else:
+                page -= 1
+        elif choice.isdigit():
+            index = int(choice)
+            if 1 <= index <= (end - start):
+                ono, odate, shipping_address, total_price = rows[start + index - 1]
+                show_order_detail(ono, odate, shipping_address, total_price)
+            else:
+                print("Invalid selection")
+
+def show_order_detail(ono, odate, shipping_address, total_price):
+    cursor.execute('''
+                   SELECT name, category, qty, uprice, qty * uprice
+                   FROM orderlines JOIN products USING(pid)
+                   WHERE ono = ?
+                   ORDER BY lineNo;
+                   ''', (ono,))
+    
+    orderlines = cursor.fetchall()
+
+    print(f"{ono} | {odate} | {shipping_address}")
+    for orderline in orderlines:
+        print(f"{orderline[0]} | {orderline[1]} | {orderline[2]} | {orderline[3]} | {orderline[4]}")
+
+    print(f"{total_price}")
+
+    return
+#endregion
 
 #region Sales
 
@@ -245,10 +312,10 @@ def view_update_products_screen() -> None:
 # note this is currently working off of UTC
 def weekly_sales_report() -> None:
     cursor.execute("""
-                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), COALESCE(SUM(ol.uprice), 0), date('now', '-6 days'), date()
+                   SELECT COUNT(DISTINCT ono), COUNT(DISTINCT pid), COUNT(DISTINCT cid), COALESCE(SUM(ol.uprice * ol.qty), 0), date('now', '-7 days'), date('now', '-1 day')
                    FROM orders o JOIN orderlines ol USING(ono)
-                   WHERE odate > date('now', '-6 days')
-                   AND odate < date('now', '+1 day');
+                   WHERE odate > date('now', '-7 days')
+                   AND odate < date();
                    """)
     result = cursor.fetchone()
     (orders, products, customers, sales, week_ago, today) = (result[0], result[1], result[2], result[3], result[4], result[5])
@@ -268,8 +335,6 @@ def top_selling_products() -> None:
     pass
 
 #endregion
-
-
 
 if __name__ == "__main__":
     global connection, cursor
