@@ -3,6 +3,7 @@ import sys
 import getpass
 import hashlib
 from searchProducts import *
+from manageCart import *
 
 # IMPORTANT afterwards datebase is opened by args not hardcoded
 def startup():
@@ -150,7 +151,7 @@ def customerScreen(uid):
         if option == '1':
             searchProducts(uid, sessionNum, cursor, connection)
         elif option == '2':
-            manage_cart_and_checkout(uid) 
+            manage_cart_and_checkout(uid,sessionNum, cursor, connection) 
         elif option == '3':
             view_past_orders(uid)
         elif option == '4':
@@ -193,9 +194,6 @@ def sessionEndTime(uid, sessionNum):
                    ''', (uid, sessionNum))
     connection.commit()
     return
-            
-def manage_cart_and_checkout(uid):
-    pass
 
 def view_past_orders(uid):
     cursor.execute('''
