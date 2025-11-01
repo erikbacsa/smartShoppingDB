@@ -62,7 +62,6 @@ def changeQuantity(uid,sessionNum,cursor,connection):
                     return
         cursor.execute("SELECT stock_count FROM products WHERE pid=?",(cart[int(option)-1][3],))
         stock = int(cursor.fetchone()[0])
-        print("current stock:",stock)
         print("Insert new quantity.")
         qty = input()
         while not qty.isnumeric or int(qty) < 1 or int(qty) > stock:
@@ -104,7 +103,7 @@ def checkOut(uid,sessionNum,cursor,connection):
         rownum += 1
     cursor.execute("INSERT INTO orders VALUES(?,?,?,datetime('now'),?)",(ono,uid,sessionNum,address))
     cursor.executemany("INSERT INTO orderLines VALUES(?,?,?,?,?)",olines)
-    print("Press Y to confirm order, or anything else to go back:")
+    print("Input Y to confirm order, or anything else to go back:")
     confirmation = input()
     if confirmation == 'Y':
         connection.commit()
@@ -133,4 +132,5 @@ def manage_cart_and_checkout(uid,sessionNum, cursor, connection):
         elif option == '3':
             checkOut(uid,sessionNum,cursor,connection)
         elif option == '4':
+
             return
