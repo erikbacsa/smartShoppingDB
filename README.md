@@ -21,15 +21,21 @@
 
 3. **Testing Strategy**
 
+   | Test Case | Description | Expected Output | Actual Output |
+   |---|---|---:|---|
+   |  |  |  |  |
+   |  |  |  |  |
+   |  |  |  |  |
+
 
 4. **Team Work & Coordination**
    - Breakdown of work by member (tasks, estimates, progress).
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
    |---|---|---:|---|
-   | ebacsa |  |  |  |
-   | epkinch |  |  |  |
-   | eakimak |  |  |  |
+   | ebacsa | Sales interface | 1 hour | Working |
+   | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
+   | eakimak | View Past Orders | 2.5 hours | Working, formatting is questionable |
 
 ---
 
