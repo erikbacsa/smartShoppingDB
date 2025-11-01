@@ -85,9 +85,3 @@ create table orderlines (
 );
 
 
-
-SELECT ono, odate, shipping_address, SUM(uprice * qty)
-                   FROM orders JOIN orderlines USING(ono)
-                   WHERE cid = 4
-                   GROUP BY ono, odate, shipping_address
-                   ORDER BY odate DESC;
