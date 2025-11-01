@@ -21,13 +21,6 @@ def startup():
         sys.exit(0)
     return True
 
-def hash_password(password):
-    # remove this later or keep this if we learn what we need.
-    # alg = hashlib.sha256()
-    # alg.update(password.encode('utf-8'))
-    # return alg.hexdigest()
-    return password
-
 def uniqueID(userid,mode):
     global connection, cursor
     cursor.execute("SELECT uid FROM users")
@@ -109,7 +102,6 @@ def signup():
                 
     #Get password and hash encode it 
     pw = getpass.getpass("New password: ")
-    pw = hash_password(pw)
     # generating an id
     uid = uniqueID(0,"generate")
     cursor.execute("INSERT INTO users VALUES (?,?,?)",(uid,pw,"customer"))
