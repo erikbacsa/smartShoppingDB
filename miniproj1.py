@@ -1,7 +1,6 @@
 import sqlite3
 import sys
 import getpass
-import hashlib
 from searchProducts import *
 from manageCart import *
 
@@ -58,14 +57,12 @@ def login():
             print("Invalid. Try again.")
     # checking for correct password
     pw = getpass.getpass("Password: ")
-    pw = hash_password(pw)
     cursor.execute(query, (userid, pw))
     
     # a successful login will break the loop
     while not cursor.fetchone():
         print("Password incorrect. Please try again.")
         pw = getpass.getpass("Password: ")
-        pw = hash_password(pw)
         cursor.execute(query, (userid, pw))
         
     # we now have correct login details
@@ -100,7 +97,7 @@ def signup():
                 print("Email is already being used. Please choose a different email\nEmail:",end=" ")
                 email = input()
                 
-    #Get password and hash encode it 
+    #Get password 
     pw = getpass.getpass("New password: ")
     # generating an id
     uid = uniqueID(0,"generate")
