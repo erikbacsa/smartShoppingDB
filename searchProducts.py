@@ -8,9 +8,9 @@ When user selects a product, detailed information given
 """
 def searchProducts(uid, sessionNum, cursor, connection):
     while True:
-        print("Search for products\nEnter a keyword (\'return\' to go back)")
+        print("Search for products\nEnter a keyword (\'r\' to go back)")
         keyword = input().strip().lower()
-        if keyword == 'return':
+        if keyword == 'r':
             return #back to menu
         
         #enter in search table the cid, sessionNumber, timestamp, and keyword
@@ -87,8 +87,8 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
     connection.commit()
 
     while True:
-        # Refresh stock from DB (don't rely on the stale 'stock' arg)
-        #   SELECT stock AS stock_count FROM products WHERE pid = ?
+        # Refresh stock from DB 
+        # SELECT stock AS stock_count FROM products WHERE pid = ?
         cursor.execute("SELECT stock_count FROM products WHERE pid = ?", (pid,))
         row = cursor.fetchone()
         if not row:
@@ -96,7 +96,7 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
             return
         stock_count = row[0]
 
-        # Current qty in this cart
+        # get current qty in this cart
         cursor.execute(
             "SELECT qty FROM cart WHERE cid = ? AND sessionNo = ? AND pid = ?",
             (uid, sessionNum, pid)
@@ -112,35 +112,59 @@ def show_product_detail(uid, sessionNum, pid, name, category, price, stock, desc
         print(f"In your cart: {current_qty}")
         print(f"Description: {descr}")
         print("="*60)
-        choice = input("1) Add to cart (qty += 1)   r) Return\nChoice: ").strip().lower()
+        choice = input("#) Add to cart quantity (qty = 1 on blank)\nr) Return\nChoice: ").strip().lower()
 
-        if choice != '1':
+        # add 1 on blank
+        if not choice:
+            choice = '1'
+        
+        if choice == 'r':
             return
-
-        if current_qty >= stock_count:
-            print("Cannot add more you've reached available stock.")
+        
+        # check if is digit
+        if not choice.isdigit():
+            print("Enter a positive integer")
             continue
 
-        if r is None:
-            # First add -> create cart row with qty=1
+        add_qty = int(choice)
+        if add_qty <= 0:
+            print("Quantity must be positive integer")
+            
+        if stock_count <= 0:
+            print("Out of stock")
+            continue
+
+        # try to bump qty (capped by stock)
+        cursor.execute(
+            """
+            UPDATE cart
+            SET qty = MIN(qty + ?, ?)
+            WHERE cid = ? AND sessionNo = ? AND pid = ?
+            """,
+            (add_qty, stock_count, uid, sessionNum, pid)
+        )
+
+        if cursor.rowcount == 0:
+            # row didn't exist, insert fresh (also capped)
             cursor.execute(
-                "INSERT INTO cart (cid, sessionNo, pid, qty) VALUES (?, ?, ?, 1)",
-                (uid, sessionNum, pid)
+                """
+                INSERT INTO cart (cid, sessionNo, pid, qty)
+                VALUES (?, ?, ?, ?)
+                """,
+                (uid, sessionNum, pid, min(add_qty, stock_count))
             )
-        else:
-            # Increment but not beyond stock
-            cursor.execute(
-                """UPDATE cart
-                   SET qty = qty + 1
-                   WHERE cid = ? AND sessionNo = ? AND pid = ? AND qty < ?""",
-                (uid, sessionNum, pid, stock_count)
-            )
+
         connection.commit()
 
-        # Show updated qty & remaining stock
+        # show updated qty & remaining stock
         cursor.execute(
             "SELECT qty FROM cart WHERE cid = ? AND sessionNo = ? AND pid = ?",
             (uid, sessionNum, pid)
         )
         new_qty = cursor.fetchone()[0]
-        print(f"\nAdded 1 product.\nIn your cart: {new_qty} | Remaining stock: {max(stock_count - new_qty, 0)}") 
+        actually_added = new_qty - current_qty
+
+        if actually_added == 0:
+            print(f"\nCannot add {add_qty}; at the stock limit ({stock_count}).")
+        else:
+            print(f"\nAdded {actually_added} item(s). In your cart: {new_qty} | Remaining stock: {max(stock_count - new_qty, 0)}")
