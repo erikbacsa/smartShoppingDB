@@ -87,6 +87,9 @@ def checkOut(uid,sessionNum,cursor,connection):
     address = input()
     olines = []
     cart = createIndexedCart(uid,sessionNum,cursor,connection)
+    if len(cart) == 0:
+        print("Cart is empty.")
+        return
     rownum = 1
     for row in cart:
         cursor.execute("SELECT price FROM products WHERE pid=?",(row[3],))
@@ -134,3 +137,4 @@ def manage_cart_and_checkout(uid,sessionNum, cursor, connection):
         elif option == '4':
 
             return
+
