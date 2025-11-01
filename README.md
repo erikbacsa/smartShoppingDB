@@ -11,20 +11,6 @@
 
 ## To-Do
 
-### Misc
-   Remove hard coded database
-
-### Customer Functionality
-
-2. **Cart management and checkout**
-3. **Viewing past orders**
-
-
-### Salesperson Functionality
-
-3. **See Top-selling products**
----
-
 ## Design Document Contents
 
 1. **System Overview & User Guide**
