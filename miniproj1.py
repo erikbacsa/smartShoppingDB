@@ -3,6 +3,8 @@ import sys
 import getpass
 from searchProducts import *
 from manageCart import *
+import sys
+from pathlib import Path
 
 # IMPORTANT afterwards datebase is opened by args not hardcoded
 def startup():
@@ -412,10 +414,27 @@ def top_selling_products() -> None:
 
 if __name__ == "__main__":
     global connection, cursor
-    connection = sqlite3.connect("miniproj1.db")
-    cursor = connection.cursor()
-    cursor.execute("PRAGMA foreign_keys=ON;")
-    while startup():
-        pass
+    
+    if len(sys.argv) < 2:
+        print("Error: python miniproj1.py <db_path>")
+        sys.exit(1)
+        
+    db_path = sys.argv[1]
+        
+    
+    if not Path(db_path).is_file():
+        print(f"Error: \"{db_path}\" is invalid file")
+        sys.exit(3)
+        
+    try:
+        connection = sqlite3.connect(db_path) 
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON;")
+        while startup():
+            pass
 
-    connection.close()
+        connection.close()
+
+    except Exception as e:
+        print(f"{e} Could not connect to db")
+        sys.exit(2)
