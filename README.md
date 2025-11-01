@@ -33,9 +33,9 @@
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
    |---|---|---:|---|
-   | ebacsa | Sales interface | 1 hour | Working |
+   | epkinch | Sales interface | 1 hour | Working |
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
-   | eakimak | View Past Orders | 2.5 hours | Working, formatting is questionable |
+   | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
 
 ---
 
