@@ -19,12 +19,20 @@ def searchProducts(uid, sessionNum, cursor, connection):
         connection.commit()
         
         #search for products
-        like = f"%{keyword}%"
-        cursor.execute('''SELECT * 
-                       FROM products
-                       WHERE lower(name) LIKE ? 
-                       OR lower(descr) LIKE ? 
-                       ''', (like, like))
+
+        terms = keyword.split()  # ['blue', 'book', 'page']
+
+        # one clause per term; we'll join the CLAUSES with AND
+        clauses = ["(lower(name) LIKE ? OR lower(descr) LIKE ?)"] * len(terms)
+        where_sql = " AND ".join(clauses)
+
+        sql = f"SELECT * FROM products WHERE {where_sql}"
+        params = []
+        for t in terms:
+            params.append(f"%{t}%")  # for lower(name) LIKE ?
+            params.append(f"%{t}%")  # for lower(descr) LIKE ?
+            
+        cursor.execute(sql, params)
         rows = cursor.fetchall()
         
         if not rows:
