@@ -47,7 +47,7 @@ In **Cart**, you can:
   - **Lines:** Product Name, Category, Quantity, Unit Price, Line Total  
   - **Footer:** **Grand Total**
 
-### Sales
+## Sales
 
 **1) Check & Update Products**
 - Enter a **Product ID** to view details.
