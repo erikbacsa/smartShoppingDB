@@ -10,10 +10,6 @@
 ---
 # 1. **System Overview & User Guide**
 
-## Design Document Contents
-
-
-
 ## Getting Started
 1. **Launch** the app.
 2. Choose **Login** (enter *User ID* & *Password*) or **Signup** (enter *Name*, *Email*, *Password*).
