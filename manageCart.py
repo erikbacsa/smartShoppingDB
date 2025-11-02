@@ -1,5 +1,11 @@
 """
-What kind of fuckery is this
+createIndexedCart creates a list of tuples for easy data access behind the scenes and an index for printing and user input
+printCart creates a cart list through createIndexedCart and prints its
+removeItem allows users to remove items from the cart if there is something inside already
+changeQuantity allows users to adjust the quantity of an item in the cart as long as it is inside (i.e. cart is not empty and contains the item being checked)
+genOrderNum generates a new, unique order number similar to the user id generation algorithm
+checkOut allows the user to place the order, checking that the cart is not empty, creating the data in the database, then committing on confirmation and rolling back otherwise
+manage_cart_and_checkout is the "main" function that calls the rest of them by allowing the user to navigate menus or back out.
 """
 
 def createIndexedCart(uid, sessionNum, cursor, connection):
@@ -137,4 +143,3 @@ def manage_cart_and_checkout(uid,sessionNum, cursor, connection):
         elif option == '4':
 
             return
-

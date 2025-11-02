@@ -19,6 +19,7 @@ def startup():
         signup()
     elif option == '3':
         print("Goodbye!")
+        connection.close()
         sys.exit(0)
     return True
 
@@ -152,6 +153,7 @@ def customerScreen(uid):
         elif option == '5':
             print("Goodbye!")
             sessionEndTime(uid, sessionNum)
+            connection.close()
             sys.exit(0)
         else:
             print("Invalid option. Please try again.\n")
@@ -290,6 +292,7 @@ def sales_screen(uid: int) -> None:
             return
         elif option == '5':
             print("Goodbye!")
+            connection.close()
             sys.exit(0)
         else:
             print("Invalid option. Please try again.\n")
