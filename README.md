@@ -8,13 +8,68 @@
 - **eakimak**, Emily Kimak
 
 ---
-
-## To-Do
+# 1. **System Overview & User Guide**
 
 ## Design Document Contents
+<img width="951" height="981" alt="291Proj1 drawio" src="https://github.com/user-attachments/assets/ba755edd-3d6b-4f3c-9ba6-5d666b40c253" />
 
-1. **System Overview & User Guide**
 
+## Getting Started
+1. **Launch** the app.
+2. Choose **Login** (enter *User ID* & *Password*) or **Signup** (enter *Name*, *Email*, *Password*).
+3. On success, you land on your role’s home menu. If role is a customer, a session starts
+
+## Customer
+
+1) Search Products
+- Enter any **keyword**; matches product **name** or **description** *(case-insensitive)*.
+- Each search is recorded in **`search`** with **timestamp** and **session number**.
+- Results show **5 per page** with **Next/Prev**.
+- Selecting a product:
+  - Shows full details and records a view in **`viewedProduct`**.
+  - You can **Add to Cart** *(initial quantity = 1)* if stock is available.
+
+2) Cart & Checkout
+In **Cart**, you can:
+- **Change quantity** *(must not exceed `stock_count`)*  
+- **Remove** items  
+- **Proceed to Checkout**
+
+**Checkout flow**
+1. Enter **shipping address**.
+2. Review summary and **Confirm**.
+3. On confirm:
+   - Create **`orders`** *(unique order number, timestamp, `sessionNo`, shipping address)*.
+   - Insert **`orderlines`** using **cart quantities** and **current product prices**.
+   - **Decrement** product stock; **empty the cart**.
+
+3) My Orders
+- Shows past orders **newest first**, **5 per page** with **Next/Prev**.
+- Each summary shows: **Order #**, **Date**, **Shipping Address**, **Total**.
+- Selecting an order displays:
+  - **Header:** Order #, Date, Shipping Address  
+  - **Lines:** Product Name, Category, Quantity, Unit Price, Line Total  
+  - **Footer:** **Grand Total**
+
+### Sales
+
+1) Check & Update Products
+- Enter a **Product ID** to view details.
+- Update **`price`** or **`stock_count`**; changes persist to **`products`**.
+
+2) Weekly Sales Report *(last 7 days)*
+Displays:
+- **# distinct orders**
+- **# distinct products sold**
+- **# distinct purchasing customers**
+- **Average amount per customer**
+- **Total sales amount**
+
+3) Top-Selling Products
+- **Top 3 by distinct orders** *(count of unique orders per product)*.
+- **Top 3 by views** from **`viewedProduct`**.
+
+---
 
 2. **Detailed Software Design**  
 NOT COMPLETE  
@@ -32,7 +87,7 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    |  |  |  |  |
 
 
-5. **Team Work & Coordination**
+4. **Team Work & Coordination**
    - Breakdown of work by member (tasks, estimates, progress).
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
