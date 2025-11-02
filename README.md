@@ -42,6 +42,7 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    | epkinch | Sales interface | 1 hour | Working |
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
+   | epkinch | Made cfg and tested branches | 4 hours | one function is still not implemented, and closing connections |
    | ebacsa | prj_values.sql | 1 hour | tested|
    | ebacsa | Customer UI | 2 hours | working/tested |
    | ebacsa | SearchProducts.py | 5 hours | Working/tested |
