@@ -38,6 +38,10 @@
    | epkinch | Sales interface | 1 hour | Working |
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
+   | ebacsa | prj_values.sql | 1 hour | tested|
+   | ebacsa | Customer UI | 2 hours | working/tested |
+   | ebacsa | SearchProducts.py | 5 hours | Working/tested |
+   | ebacsa | view_update_products_screen, modifyProduct | 2 hours | Working/tested |
 
 ---
 
