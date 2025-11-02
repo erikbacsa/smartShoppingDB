@@ -80,7 +80,7 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    we also tested our queries by inserting edge cases into our database.
    | Test Case | Description | Expected Output | Actual Output |
    |---|---|---:|---|
-   | Search Products paganation  |  Created 7 different laptops | page of 5 laptops, when entering 'n' for next page of 2 more laptops | page of 5 laptops, when entering 'n' for next page of 2 more laptops  |
+   | Search Products paganation  |  Created 7 different laptops | page of 5 laptops, when entering 'n' for next page I get 2 laptops | page of 5 laptops, when entering 'n' for next page I get 2 laptops |
    | Search Products searching keywords | Searched "Laptop High" and "High Laptop" | 5 entries for laptops for both entries | Only received 5 entries for first keyword search |
    | Search Products increment product in cart  |  Testing to see if I can increment product of customer | Incremented until I reached max stock count, cannot incremenet anymore | Incremented until I reached max stock count, cannot incremenet anymore  |
 
