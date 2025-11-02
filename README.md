@@ -43,10 +43,10 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
    | epkinch | Made cfg and tested branches | 4 hours | one function is still not implemented, and closing connections |
-   | ebacsa | prj_values.sql | 1 hour | tested|
+   | ebacsa | prj_values.sql | 1 hour | tested |
    | ebacsa | Customer UI | 2 hours | working/tested |
    | ebacsa | SearchProducts.py | 5 hours | Working/tested |
-   | ebacsa | view_update_products_screen, modifyProduct | 2 hours | Working/tested |
+   | ebacsa | View & Update products | 2 hours | Working/tested |
    | ebacsa | CLI arguement database | 20 mins | Working |
 
 ---
