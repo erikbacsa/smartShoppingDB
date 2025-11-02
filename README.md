@@ -21,17 +21,17 @@
 
 ## Customer
 
-1) Search Products
+**1) Search Products**
 - Enter any **keyword**; matches product **name** or **description** *(case-insensitive)*.
-- Each search is recorded in **`search`** with **timestamp** and **session number**.
+- Each search is recorded in **'search'** with **timestamp** and **session number**.
 - Results show **5 per page** with **Next/Prev**.
 - Selecting a product:
-  - Shows full details and records a view in **`viewedProduct`**.
+  - Shows full details and records a view in **'viewedProduct'**.
   - You can **Add to Cart** *(initial quantity = 1)* if stock is available.
 
-2) Cart & Checkout
+**2) Cart & Checkout**
 In **Cart**, you can:
-- **Change quantity** *(must not exceed `stock_count`)*  
+- **Change quantity** *(must not exceed 'stock_count')*  
 - **Remove** items  
 - **Proceed to Checkout**
 
@@ -39,11 +39,11 @@ In **Cart**, you can:
 1. Enter **shipping address**.
 2. Review summary and **Confirm**.
 3. On confirm:
-   - Create **`orders`** *(unique order number, timestamp, `sessionNo`, shipping address)*.
-   - Insert **`orderlines`** using **cart quantities** and **current product prices**.
+   - Create **'orders'** *(unique order number, timestamp, 'sessionNo', shipping address)*.
+   - Insert **'orderlines'** using **cart quantities** and **current product prices**.
    - **Decrement** product stock; **empty the cart**.
 
-3) My Orders
+**3) My Orders**
 - Shows past orders **newest first**, **5 per page** with **Next/Prev**.
 - Each summary shows: **Order #**, **Date**, **Shipping Address**, **Total**.
 - Selecting an order displays:
@@ -53,11 +53,11 @@ In **Cart**, you can:
 
 ### Sales
 
-1) Check & Update Products
+**1) Check & Update Products**
 - Enter a **Product ID** to view details.
-- Update **`price`** or **`stock_count`**; changes persist to **`products`**.
+- Update **'price'** or **'stock_count'**; changes persist to **'products'**.
 
-2) Weekly Sales Report *(last 7 days)*
+**2) Weekly Sales Report (last 7 days)**
 Displays:
 - **# distinct orders**
 - **# distinct products sold**
@@ -65,21 +65,21 @@ Displays:
 - **Average amount per customer**
 - **Total sales amount**
 
-3) Top-Selling Products
+**3) Top-Selling Products**
 - **Top 3 by distinct orders** *(count of unique orders per product)*.
-- **Top 3 by views** from **`viewedProduct`**.
+- **Top 3 by views** from **'viewedProduct'**.
 
 <img width="951" height="981" alt="291Proj1 drawio" src="https://github.com/user-attachments/assets/ba755edd-3d6b-4f3c-9ba6-5d666b40c253" />
 
 ---
 
-2. **Detailed Software Design**  
+## 2. **Detailed Software Design**  
 NOT COMPLETE  
 Figure 1: Control Flow Graph between major elements of our program. Legend: [insert legend]
 ![CFG_CMPUT291_MiniProj1](https://github.com/user-attachments/assets/37a3d609-f87b-4271-954e-7c3686b953fa)
 
 
-3. **Testing Strategy**  
+## 3. **Testing Strategy**  
       We tested every branch of our control flow graph to ensure our program behaved as expected. This dealt with most input/output testing.
    we also tested our queries by inserting edge cases into our database.
    | Test Case | Description | Expected Output | Actual Output |
@@ -89,7 +89,7 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    |  |  |  |  |
 
 
-4. **Team Work & Coordination**
+## 4. **Team Work & Coordination**
    - Breakdown of work by member (tasks, estimates, progress).
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
