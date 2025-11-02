@@ -16,11 +16,15 @@
 1. **System Overview & User Guide**
 
 
-2. **Detailed Software Design**
+2. **Detailed Software Design**  
+NOT COMPLETE  
+Figure 1: Control Flow Graph between major elements of our program. Legend: [insert legend]
+![CFG_CMPUT291_MiniProj1](https://github.com/user-attachments/assets/37a3d609-f87b-4271-954e-7c3686b953fa)
 
 
-3. **Testing Strategy**
-
+3. **Testing Strategy**  
+      We tested every branch of our control flow graph to ensure our program behaved as expected. This dealt with most input/output testing.
+   we also tested our queries by inserting edge cases into our database.
    | Test Case | Description | Expected Output | Actual Output |
    |---|---|---:|---|
    |  |  |  |  |
@@ -28,7 +32,7 @@
    |  |  |  |  |
 
 
-4. **Team Work & Coordination**
+5. **Team Work & Coordination**
    - Breakdown of work by member (tasks, estimates, progress).
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
