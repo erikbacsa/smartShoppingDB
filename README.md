@@ -37,8 +37,8 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
 
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
    |---|---|---:|---|
-   | eakimak | login/signup | 2 hours | Working |
-   | eakimak | Cart Management | 4 hours | Working in theory, not firmly tested |
+   | eakimak | Startup + login/signup | 3 hours | Working |
+   | eakimak | Cart Management | 4 hours | Working |
    | epkinch | Sales interface | 1 hour | Working |
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
