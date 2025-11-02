@@ -102,12 +102,13 @@ def checkOut(uid,sessionNum,cursor,connection):
         price = cursor.fetchone()[0]
         olines.append((ono,rownum,row[3],row[2],price))
         # get stock of the current item
-        cursor.execute("SELECT stock_count FROM products WHERE pid=?",(row[3],))
-        stock = cursor.fetchone()[0]
-        if stock - row[2] < 0:
-            print("Order could not be completed due to insufficient stock.")
-            connection.rollback()
-            return
+        #cursor.execute("SELECT stock_count FROM products WHERE pid=?",(row[3],))
+        #stock = cursor.fetchone()[0]
+        #print(f"quantity ordered: {row[2]}, stock: {stock}")
+        #if (stock - row[2]) < 0:
+            #print("Order could not be completed due to insufficient stock.")
+            #connection.rollback()
+            #return
         cursor.execute("UPDATE products SET stock_count = stock_count - ? WHERE pid=?",(row[2],row[3])) #update stock
         rownum += 1
     cursor.execute("INSERT INTO orders VALUES(?,?,?,datetime('now'),?)",(ono,uid,sessionNum,address))
@@ -115,10 +116,19 @@ def checkOut(uid,sessionNum,cursor,connection):
     print("Input Y to confirm order, or anything else to go back:")
     confirmation = input()
     if confirmation == 'Y':
+        for row in cart:
+            cursor.execute("SELECT stock_count FROM products WHERE pid=?",(row[3],))
+            stock = cursor.fetchone()[0]
+            if stock < 0:
+                print("Order could not be completed due to insufficient stock.")
+                connection.rollback()
+                return
+        cursor.execute("DELETE FROM cart WHERE cid=? AND sessionNo=?",(uid,sessionNum))
         connection.commit()
         return
-    connection.rollback()
-    return
+    else:
+        connection.rollback()
+        return
 
     
 
