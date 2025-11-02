@@ -42,6 +42,7 @@
    | ebacsa | Customer UI | 2 hours | working/tested |
    | ebacsa | SearchProducts.py | 5 hours | Working/tested |
    | ebacsa | view_update_products_screen, modifyProduct | 2 hours | Working/tested |
+   | ebacsa | CLI arguement database | 20 mins | Working |
 
 ---
 
