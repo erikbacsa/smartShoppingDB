@@ -11,7 +11,7 @@
 # 1. **System Overview & User Guide**
 
 ## Design Document Contents
-<img width="951" height="981" alt="291Proj1 drawio" src="https://github.com/user-attachments/assets/ba755edd-3d6b-4f3c-9ba6-5d666b40c253" />
+
 
 
 ## Getting Started
@@ -68,6 +68,8 @@ Displays:
 3) Top-Selling Products
 - **Top 3 by distinct orders** *(count of unique orders per product)*.
 - **Top 3 by views** from **`viewedProduct`**.
+
+<img width="951" height="981" alt="291Proj1 drawio" src="https://github.com/user-attachments/assets/ba755edd-3d6b-4f3c-9ba6-5d666b40c253" />
 
 ---
 
