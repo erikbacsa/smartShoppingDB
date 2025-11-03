@@ -55,7 +55,7 @@ def login():
             if isUnique:
                 break
             else:
-                print("Invalid. Try again.")
+                print("User not found. Try again.")
         except ValueError:
             print("Invalid. Try again.")
     # checking for correct password
@@ -495,3 +495,4 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"{e} Could not connect to db")
         sys.exit(2)
+
