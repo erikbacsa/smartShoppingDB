@@ -70,14 +70,30 @@ Displays:
 ---
 
 ## 2. **Detailed Software Design**  
-NOT COMPLETE  
-Figure 1: Control Flow Graph between major elements of our program. Legend: [insert legend]
-![CFG_CMPUT291_MiniProj1](https://github.com/user-attachments/assets/37a3d609-f87b-4271-954e-7c3686b953fa)
+Figure 1: Control Flow Graph between major elements of our program.
+![CFG_CMPUT291_MiniProj1 (1)](https://github.com/user-attachments/assets/c60122d9-c951-4698-88dc-f905cd090c08)
+
+Figure 2: Program components. Please see Fig.2 to further elucidate the relationships between components. 
+| Component (Label on CFG) | Responsibility |
+   |---|---|
+   | main (main) | Entry point to our program. Performs some basic error handling and connects to the provided database. |
+   | startup (startup) | Home page of our CLI. Allows user to log in or sign up. |
+   | login (log in) | Asks user for id and password, if valid links them to the screen for their role. |
+   | signup (sign up) | User can sign up for our program, once registered links them to customer screen. |
+   | customerScreen (customer screen) | Interface for the customer role. |
+   | searchProducts (search for products) | Allow for the customer to enter keywords to search the products table. Can add products to cart if a product is found. |
+   | manage_cart_and_checkout (manage cart) | Customer can remove products, manage quantities, or proceed to checkout. |
+   | view_past_orders (view past orders) | Customer can browse their past orders. |
+   | salesScreen (sales screen) | Interface for the sales role. |
+   | view_update_products_screen (view and update) | Products can have their price or stock count updated. |
+   | weekly_sales_report (sales report) | Gives the user a sales report on the previous 7 days. |
+   | top_selling_products (top selling) | Gives the user a report on the top three most ordered products. |
+   | top_viewed_products (top viewed) | Gives the user a report on the top three most viewed products. |
 
 
 ## 3. **Testing Strategy**  
-      We tested every branch of our control flow graph to ensure our program behaved as expected. This dealt with most input/output testing.
-   we also tested our queries by inserting edge cases into our database.
+  We tested every branch of our control flow graph to ensure our program behaved as expected. This dealt with most input/output testing and  
+  gave us context for branch coverage of our code. We also tested our queries by inserting edge cases into our database.
    | Test Case | Description | Expected Output | Actual Output |
    |---|---|---:|---|
    | Search Products paganation  |  Created 7 different laptops | page of 5 laptops, when entering 'n' for next page I get 2 laptops | page of 5 laptops, when entering 'n' for next page I get 2 laptops |
@@ -96,6 +112,8 @@ Figure 1: Control Flow Graph between major elements of our program. Legend: [ins
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
    | epkinch | Made cfg and tested branches | 4 hours | one function is still not implemented, and closing connections |
+   | epkinch | top viewed and sold reports | 30 minutes | Working |
+   | epkinch | Software design table | 30 minutes | Done |
    | ebacsa | prj_values.sql | 1 hour | tested |
    | ebacsa | Customer UI | 2 hours | working/tested |
    | ebacsa | Customer Search Products | 5 hours | Working/tested |
