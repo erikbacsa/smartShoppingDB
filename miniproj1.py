@@ -432,10 +432,11 @@ def top_selling_products() -> None:
 
     print("\n" + "="*60)
     print(f"Top three most ordered products:")
-    for i in range(len(rows)-1):
+    for i in range(len(rows)):
         print(f"{rows[i][0]}: {rows[i][1]}")
-    print(f"{rows[len(rows)-1][0]}: {rows[len(rows)-1][1]}", end='')
-    print("\n" + "="*60)
+    if (len(rows) == 0):
+        print("N/A")
+    print("="*60)
     print("")
     return
 
@@ -458,10 +459,11 @@ def top_viewed_products() -> None:
 
     print("\n" + "="*60)
     print(f"Top three most viewed products:")
-    for i in range(len(rows)-1):
+    for i in range(len(rows)):
         print(f"{rows[i][0]}: {rows[i][1]}")
-    print(f"{rows[len(rows)-1][0]}: {rows[len(rows)-1][1]}", end='')
-    print("\n" + "="*60)
+    if (len(rows) == 0):
+        print("N/A")
+    print("="*60)
     print("")
     return
 
