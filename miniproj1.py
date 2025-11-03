@@ -276,8 +276,9 @@ def sales_screen(uid: int) -> None:
             "1. View and update products\n"
             "2. Get weekly sales report\n"
             "3. See top-selling products\n"
-            "4. Logout\n"
-            "5. Quit"
+            "4. See top-viewed products\n"
+            "5. Logout\n"
+            "6. Quit"
         )
 
         option = input().strip()
@@ -288,9 +289,11 @@ def sales_screen(uid: int) -> None:
         elif option == '3':
             top_selling_products()
         elif option == '4':
+            top_viewed_products()
+        elif option == '5':
             print("Logging out...")
             return
-        elif option == '5':
+        elif option == '6':
             print("Goodbye!")
             connection.close()
             sys.exit(0)
@@ -411,7 +414,56 @@ def weekly_sales_report() -> None:
     print("\n" + "="*60)
 
 def top_selling_products() -> None:
-    pass
+    cursor.execute("""
+                   WITH order_count AS (
+                    SELECT name, COUNT(DISTINCT ono) AS orders
+                    FROM products
+                    JOIN orderlines USING(pid)
+                    GROUP BY name)
+                   SELECT name, orders
+                   FROM order_count oc1
+                   WHERE (
+                    SELECT COUNT(*)
+                    FROM order_count oc2
+                    WHERE oc2.orders > oc1.orders) < 3
+                   ORDER BY orders DESC;
+                   """)
+    rows = cursor.fetchall()
+
+    print("\n" + "="*60)
+    print(f"Top three most ordered products:")
+    for i in range(len(rows)-1):
+        print(f"{rows[i][0]}: {rows[i][1]}")
+    print(f"{rows[len(rows)-1][0]}: {rows[len(rows)-1][1]}", end='')
+    print("\n" + "="*60)
+    print("")
+    return
+
+def top_viewed_products() -> None:
+    cursor.execute("""
+                   WITH view_count AS (
+                    SELECT name, COUNT(*) AS views
+                    FROM products
+                    JOIN viewedProduct USING(pid)
+                    GROUP BY name)
+                   SELECT name, views
+                   FROM view_count vc1
+                   WHERE (
+                    SELECT COUNT(*)
+                    FROM view_count vc2
+                    WHERE vc2.views > vc1.views) < 3
+                   ORDER BY views DESC;
+                   """)
+    rows = cursor.fetchall()
+
+    print("\n" + "="*60)
+    print(f"Top three most viewed products:")
+    for i in range(len(rows)-1):
+        print(f"{rows[i][0]}: {rows[i][1]}")
+    print(f"{rows[len(rows)-1][0]}: {rows[len(rows)-1][1]}", end='')
+    print("\n" + "="*60)
+    print("")
+    return
 
 #endregion
 
