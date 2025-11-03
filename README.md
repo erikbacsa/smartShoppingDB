@@ -107,7 +107,9 @@ Figure 2: Program components. Please see Fig.2 to further elucidate the relation
    | Member (ccid) | Tasks/Areas | Est. Time | Progress / Notes |
    |---|---|---:|---|
    | eakimak | Startup + login/signup | 3 hours | Working |
-   | eakimak | Cart Management | 4 hours | Working |
+   | eakimak | Removing item from cart | 1.5 hours | Working |
+   | eakimak | Adjusting quantity of item in cart | 3 hours | Working |
+   | eakimak | Checking out | 2 hours | Working |
    | epkinch | Sales interface | 1 hour | Working |
    | epkinch | Weekly Sales Report |  2 hours | Working, formatting is questionable |
    | epkinch | View Past Orders | 2.5 hours | Working, formatting is questionable |
