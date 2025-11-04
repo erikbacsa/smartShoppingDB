@@ -118,9 +118,10 @@ Figure 2: Program components. Please see Fig.2 to further elucidate the relation
    | epkinch | Software design table | 30 minutes | Done |
    | ebacsa | prj_values.sql | 1 hour | tested |
    | ebacsa | Customer UI | 2 hours | working/tested |
-   | ebacsa | Customer Search Products | 5 hours | Working/tested |
+   | ebacsa | Customer Search Products | 6 hours | Working/tested |
    | ebacsa | View & Update products | 2 hours | Working/tested |
    | ebacsa | CLI arguement database | 20 mins | Working |
+   | ebacsa | System Overview & Design | 1 hour | Completed |
 
 ---
 
