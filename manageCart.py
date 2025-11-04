@@ -66,13 +66,19 @@ def changeQuantity(uid,sessionNum,cursor,connection):
                 option = input()
                 if option == 'r':
                     return
-        cursor.execute("SELECT stock_count FROM products WHERE pid=?",(cart[int(option)-1][3],))
-        stock = int(cursor.fetchone()[0])
-        print("Insert new quantity.")
-        qty = input()
-        while not qty.isnumeric or int(qty) < 1 or int(qty) > stock:
-            print("Invalid input. Try again:")
-            qty = input()
+        while True:
+            try:
+                print("Insert new quantity.")
+                qty = int(input())
+                cursor.execute("SELECT stock_count FROM products WHERE pid=?",(cart[int(option)-1][3],))
+                stock = int(cursor.fetchone()[0])
+                if (qty < 1 or qty > stock):
+                    print("Quantity cannot be set to higher than stock or less than 1. Try again:")
+                else:
+                    break
+            except ValueError:
+                print("Invalid input. Try again:")
+            
         cursor.execute("UPDATE cart SET qty=? WHERE cid=? AND sessionNo=? AND pid=?",(int(qty),uid,sessionNum,cart[int(option)-1][3]))
         connection.commit()
     
@@ -88,27 +94,19 @@ def genOrderNum(cursor,connection):
 
 def checkOut(uid,sessionNum,cursor,connection):
     # stage the database changes, then rollback if there is no confirmation and commit if there is.
-    ono = genOrderNum(cursor,connection)
-    print("Enter your address:")
-    address = input()
-    olines = []
     cart = createIndexedCart(uid,sessionNum,cursor,connection)
     if len(cart) == 0:
         print("Cart is empty.")
         return
+    ono = genOrderNum(cursor,connection)
+    print("Enter your address:")
+    address = input()
+    olines = []
     rownum = 1
     for row in cart:
         cursor.execute("SELECT price FROM products WHERE pid=?",(row[3],))
         price = cursor.fetchone()[0]
         olines.append((ono,rownum,row[3],row[2],price))
-        # get stock of the current item
-        #cursor.execute("SELECT stock_count FROM products WHERE pid=?",(row[3],))
-        #stock = cursor.fetchone()[0]
-        #print(f"quantity ordered: {row[2]}, stock: {stock}")
-        #if (stock - row[2]) < 0:
-            #print("Order could not be completed due to insufficient stock.")
-            #connection.rollback()
-            #return
         cursor.execute("UPDATE products SET stock_count = stock_count - ? WHERE pid=?",(row[2],row[3])) #update stock
         rownum += 1
     cursor.execute("INSERT INTO orders VALUES(?,?,?,datetime('now'),?)",(ono,uid,sessionNum,address))
